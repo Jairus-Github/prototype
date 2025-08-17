@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f9ff;
+            min-height: 100vh;
+        }
+        
+        .question-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .option-btn:hover:not(:disabled) {
+            transform: scale(1.02);
+        }
+        
+        .correct {
+            animation: correctFlash 0.5s;
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+        }
+        
+        .incorrect {
+            animation: incorrectShake 0.5s;
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        
+        @keyframes correctFlash {
+            0%, 100% { background-color: #d1fae5; }
+            50% { background-color: #a7f3d0; }
+        }
+        
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        .progress-container {
+            height: 6px;
+        }
+        
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="py-8">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <!-- Quiz Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Quiz-1</h1>
+            <p class="text-gray-600">Test your understanding with these 10 questions</p>
+            
+            <div class="mt-6 flex items-center justify-center">
+                <div class="w-full bg-gray-200 rounded-full h-2.5 progress-container">
+                    <div class="bg-blue-600 h-2.5 rounded-full progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <span class="ml-4 text-gray-700 font-medium" id="progressText">0/10</span>
+            </div>
+            
+            <div class="mt-4 flex justify-center">
+                <div class="inline-flex items-center px-4 py-2 bg-blue-100 border border-blue-200 rounded-lg">
+                    <span class="text-blue-800 font-medium">Score: </span>
+                    <span class="ml-2 text-xl font-bold text-blue-600" id="score">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div id="quizContainer">
+            <!-- Questions will be injected here -->
+        </div>
+        
+        <!-- Results Container (Initially hidden) -->
+        <div id="resultsContainer" class="hidden text-center py-10 px-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4" id="resultTitle">Quiz Completed!</h2>
+            <p class="text-gray-600 mb-6" id="resultMessage"></p>
+            <div class="flex justify-center">
+                <a href="lesson2.html"><button id="nextLessonBtn" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50">
+                    Proceed to Next Lesson
+                </button></a>
+                <a href="getstarted.html"><button id="prev-button" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">Previous Lesson</button></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="correctSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+    <audio id="completeSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+
+    <script>
+        // Quiz data
+const quizData = [
+    {
+        question: "All material that takes up space is called ______.",
+        options: ["mass", "matter", "solubility", "weight"],
+        correctAnswer: 1,
+        explanation: "Matter is anything that has mass and takes up space."
+    },
+    {
+        question: "Making skim milk is an example of _____.",
+        options: ["solubility", "combustibility", "using physical properties to separate a mixture", "using chemical properties to separate a mixture"],
+        correctAnswer: 2,
+        explanation: "Skim milk is made by separating fat from milk, a physical change."
+    },
+    {
+        question: "You can divide the mass of an object by its volume to find the object's ______.",
+        options: ["density", "solubility", "reactivity", "physical properties"],
+        correctAnswer: 0,
+        explanation: "Density is calculated by dividing mass by volume."
+    },
+    {
+        question: "When milk turns sour. This is a _________.",
+        options: ["chemical change", "chemical property", "physical change", "physical property"],
+        correctAnswer: 0,
+        explanation: "Souring of milk is a chemical change because new substances are formed."
+    },
+    {
+        question: "Chemical changes can lead to the formation of new substances. Which of the following processes has the ability to produce a new substance?",
+        options: ["Evaporation", "Combustibility", "Condensation", "Distillation"],
+        correctAnswer: 1,
+        explanation: "Combustibility is a chemical property that produces new substances when a material burns."
+    },
+    {
+        question: "Which of the following is considered to be a physical property of matter?",
+        options: ["Acidity", "Combustibility", "Reactivity", "Solubility"],
+        correctAnswer: 3,
+        explanation: "Solubility is a physical property because it does not change the chemical identity of the substance."
+    },
+    {
+        question: "Density depends on what two measurements of an object?",
+        options: ["Length and width", "Mass and volume", "Mass and weight", "Volume and size"],
+        correctAnswer: 1,
+        explanation: "Density is determined by dividing mass by volume."
+    },
+    {
+        question: "What is a chemical property of matter?",
+        options: ["Basicity", "Density", "Shape", "Solubility"],
+        correctAnswer: 0,
+        explanation: "Basicity is a chemical property because it describes how a substance reacts with acids."
+    },
+    {
+        question: "Which of the following undergoes physical change?",
+        options: ["Evaporation", "Burning", "Rotting", "Rusting"],
+        correctAnswer: 0,
+        explanation: "Evaporation is a physical change because no new substance is formed."
+    },
+    {
+        question: "Is it possible to calculate the density of something that is not matter?",
+        options: ["Yes", "No", "Maybe", "Cannot be determined"],
+        correctAnswer: 1,
+        explanation: "Only matter has mass and volume, so density cannot be calculated for non-matter."
+    }
+];
+
+
+        // Quiz state
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        const passingScore = 7; // 70% to pass
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultMessage = document.getElementById('resultMessage');
+        const nextLessonBtn = document.getElementById('nextLessonBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const scoreDisplay = document.getElementById('score');
+
+        // Audio elements
+        const correctSound = document.getElementById('correctSound');
+        const wrongSound = document.getElementById('wrongSound');
+        const completeSound = document.getElementById('completeSound');
+
+        // Initialize the quiz
+        function initQuiz() {
+            renderQuestion();
+            updateProgress();
+        }
+
+        // Render current question
+        function renderQuestion() {
+            if (currentQuestion >= quizData.length) {
+                showResults();
+                return;
+            }
+
+            const question = quizData[currentQuestion];
+            let optionsHtml = '';
+
+            question.options.forEach((option, index) => {
+                optionsHtml += `
+                    <button class="option-btn w-full text-left mb-3 px-4 py-3 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                            data-index="${index}" onclick="checkAnswer(${index})">
+                        ${String.fromCharCode(65 + index)}. ${option}
+                    </button>
+                `;
+            });
+
+            const questionHtml = `
+                <div class="question-card bg-white p-6 rounded-xl mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">${currentQuestion + 1}. ${question.question}</h3>
+                    <div class="options-container">
+                        ${optionsHtml}
+                    </div>
+                    <div id="explanation-${currentQuestion}" class="hidden mt-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <p class="text-gray-700"><span class="font-semibold">Explanation:</span> ${question.explanation}</p>
+                    </div>
+                </div>
+            `;
+
+            quizContainer.innerHTML = questionHtml;
+        }
+
+        // Check selected answer
+        function checkAnswer(selectedIndex) {
+            const question = quizData[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            const explanation = document.getElementById(`explanation-${currentQuestion}`);
+            
+            // Disable all buttons after selection
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (parseInt(btn.dataset.index) === question.correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            // Check if answer is correct
+            if (selectedIndex === question.correctAnswer) {
+                buttons[selectedIndex].classList.add('correct');
+                score++;
+                scoreDisplay.textContent = score;
+                correctSound.play();
+            } else {
+                buttons[selectedIndex].classList.add('incorrect');
+                wrongSound.play();
+            }
+
+            // Store user's answer
+            userAnswers.push({
+                question: question.question,
+                selected: question.options[selectedIndex],
+                correct: question.options[question.correctAnswer],
+                isCorrect: selectedIndex === question.correctAnswer,
+                explanation: question.explanation
+            });
+
+            // Show explanation
+            explanation.classList.remove('hidden');
+
+            // Move to next question after delay
+            setTimeout(() => {
+                currentQuestion++;
+                updateProgress();
+                renderQuestion();
+            }, 2000);
+        }
+
+        // Update progress bar and text
+        function updateProgress() {
+            const progress = (currentQuestion / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${currentQuestion}/${quizData.length}`;
+        }
+
+        // Show quiz results
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            
+            // Determine pass/fail
+            const percentage = (score / quizData.length) * 100;
+            const passed = score >= passingScore;
+            
+            if (passed) {
+                resultTitle.textContent = "Congratulations!";
+                resultMessage.innerHTML = `
+                    You scored <span class="font-bold text-green-600">${score}/${quizData.length}</span> (${percentage.toFixed(0)}%) and passed the quiz!
+                    <div class="mt-4 text-gray-600 text-sm">
+                        <p>You can now proceed to the next lesson.</p>
+                    </div>
+                `;
+                nextLessonBtn.disabled = false;
+                completeSound.play();
+            } else {
+                resultTitle.textContent = "Quiz Complete";
+                resultMessage.innerHTML = `
+                    You scored <span class="font-bold text-red-600">${score}/${quizData.length}</span> (${percentage.toFixed(0)}%) which is below the passing score of ${passingScore}.
+                    <div class="mt-4 text-gray-600 text-sm">
+                        <p>Review the material and try again to proceed to the next lesson.</p>
+                    </div>
+                `;
+                nextLessonBtn.disabled = true;
+            }
+        }
+
+        // Next lesson button event
+        nextLessonBtn.addEventListener('click', function() {
+            alert('Proceeding to the next lesson... This would typically redirect to a new page in a real application.');
+            // In a real app, you would redirect:
+            // window.location.href = '/next-lesson';
+        });
+
+        // Initialize the quiz when page loads
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>

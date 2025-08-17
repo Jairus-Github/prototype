@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Big Shoulders", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Background image with reduced opacity */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('image\ \(6\).png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+/* Navbar container */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+/* Split navbar into three equal sections */
+.navbar > div {
+    flex: 1; /* Equal width for each section */
+    display: flex;
+    align-items: center;
+}
+
+/* Left: Search bar section */
+.navbar-left {
+    justify-content: flex-start;
+}
+
+/* Center: Logo section */
+.navbar-center {
+    justify-content: center;
+}
+.image-container1 img {
+    width: 120px;
+    height: auto;
+}
+
+/* Right: Menu section */
+.navbar-right {
+    justify-content: flex-end;
+}
+
+/* Search bar */
+.search-container {
+    position: relative;
+}
+.search-bar {
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    padding: 8px 15px;
+    width: 300px;
+    font-size: 16px;
+}
+
+/* Search results dropdown */
+.search-results {
+    position: absolute;
+    left: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+.search-results div {
+    padding: 10px;
+    cursor: pointer;
+}
+.search-results div:hover {
+    background-color: #f0f0f0;
+}
+
+/* Navigation menu */
+nav {
+    display: flex;
+    align-items: center;
+}
+nav ul {
+    list-style-type: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+nav ul li {
+    margin-left: 20px;
+}
+nav ul li a {
+    color: rgb(0, 56, 141);
+    text-decoration: none;
+    font-size: 18px;
+    padding: 8px 12px;
+    position: relative;
+}
+nav ul li a:hover {
+    background: rgb(84, 171, 241);
+    border-radius: 25px;
+}
+nav ul li a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    background: rgb(66, 77, 235);
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: 0.5s;
+}
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .search-bar {
+        width: 200px; /* Smaller search bar on tablets/phones */
+    }
+    .navbar {
+        flex-wrap: wrap; /* Allow items to move to next line if needed */
+    }
+    nav ul li {
+        margin-left: 10px;
+    }
+}
+
+/* Center part styling*/
+/* Center content on the page */
+.center-part {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 120px); /* Adjust for navbar height */
+    margin-top: 10px; /* Push below navbar */
+    text-align: center;
+}
+
+/* Button styles */
+.button-group {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px; /* Space between buttons */
+}
+
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background-color: rgb(76, 151, 248);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: rgb(66, 77, 235);
+}
+
+.btn-secondary {
+    background-color: rgb(66, 77, 235);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: rgb(76, 151, 248);
+}
+
+/* Footer styles */
+.footer {
+    background-color: white;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Allows stacking on small screens */
+    border-top: 1px solid #ccc;
+    margin-top: 40px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px; /* Ensures columns don't shrink too much */
+    margin: 10px;
+}
+
+.footer-section h3 {
+    color: rgb(76, 151, 248);
+    margin-bottom: 10px;
+}
+
+.footer-section p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+}
+.table-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertical center */
+    align-items: center;     /* Horizontal center */
+    height: calc(100vh - 120px); /* Full height minus navbar */
+    margin-top: 120px; /* Push below navbar */
+    text-align: center;
+}
+
+/* Table styling */
+.module-table {
+    border-collapse: collapse;
+    width: 80%;
+    max-width: 800px;
+    margin-top: 20px;
+    text-align: center; /* Center text inside cells */
+}
+
+.module-table th {
+    background-color: rgb(76, 151, 248);
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.module-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.module-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.module-table a {
+    color: rgb(66, 77, 235);
+    text-decoration: none;
+    font-weight: bold;
+}
+.module-table a:hover {
+    text-decoration: underline;
+}
+/* Download link style */
+.module-table a {
+    color: rgb(66, 77, 235);
+    text-decoration: none;
+    font-weight: bold;
+}
+.module-table a:hover {
+    text-decoration: underline;
+}
+
+/* table column 2*/
+ /* Row Layout */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 140px; /* push below navbar */
+    padding: 0 40px;
+    gap: 40px; /* space between 3D viewer and info */
+}
+
+/* Left: 3D Model Viewer */
+.col-1 {
+    flex: 2; /* take more space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#container3D canvas {
+  width: 100% !important;
+  height: 500px !important;   /* adjust to match your viewer height */
+  position: relative;
+  border-radius: 12px;
+  background: #f9f9f9;
+}
+/* Right: Info Panel */
+.col-2 {
+    flex: 1; /* narrower than model viewer */
+}
+
+.info-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Table styling */
+.module-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.module-table th {
+    background-color: rgb(76, 151, 248);
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+.module-table td {  
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.module-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.module-table a {
+    color: rgb(66, 77, 235);
+    text-decoration: none;
+    font-weight: bold;
+}
+.module-table a:hover {
+    text-decoration: underline;
+}
+

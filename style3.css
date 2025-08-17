@@ -1,0 +1,301 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Big Shoulders", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Background image with reduced opacity */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('image (6).png'); /* Ensure this path is correct */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  z-index: -1;
+}
+
+/* Navbar container */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background: white;
+  z-index: 1000;
+}
+
+/* Split navbar into three equal sections */
+.navbar > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-left { justify-content: flex-start; }
+.navbar-center { justify-content: center; }
+.navbar-right { justify-content: flex-end; }
+
+.image-container1 img {
+  width: 120px;
+  height: auto;
+}
+
+/* Search bar */
+.search-container {
+  position: relative;
+}
+.search-bar {
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  padding: 8px 15px;
+  width: 300px;
+  font-size: 16px;
+}
+.search-results {
+  position: absolute;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+}
+
+/* Navigation menu */
+nav ul {
+  list-style: none;
+  display: flex;
+}
+nav ul li {
+  margin-left: 20px;
+}
+nav ul li a {
+  color: rgb(0, 56, 141);
+  text-decoration: none;
+  font-size: 18px;
+  padding: 8px 12px;
+  position: relative;
+}
+nav ul li a:hover {
+  background: rgb(84, 171, 241);
+  border-radius: 25px;
+}
+nav ul li a::after {
+  content: '';
+  width: 0;
+  height: 3px;
+  background: rgb(66, 77, 235);
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  transition: 0.5s;
+}
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .search-bar {
+    width: 200px;
+  }
+  .navbar {
+    flex-wrap: wrap;
+  }
+  nav ul li {
+    margin-left: 10px;
+  }
+  .row {
+    flex-direction: column; /* Stack columns on small screens */
+    padding: 0 20px; /* Adjust padding for smaller screens */
+  }
+  .col-1, .col-2 {
+    width: 100%; /* Full width for columns */
+  }
+  #container3D {
+    height: 350px; /* Adjust height for smaller screens */
+  }
+  .model-controls {
+    justify-content: center; /* Center buttons on small screens */
+  }
+}
+
+/* Row Layout */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 100px; /* below navbar, adjusted for better spacing */
+  padding: 0 40px;
+  gap: 40px;
+  flex-wrap: wrap; /* Allow wrapping for responsiveness */
+}
+
+/* Left: 3D Model Viewer */
+.col-1 {
+  flex: 2; /* Takes more space */
+  display: flex;
+  flex-direction: column; /* Stack 3D container and controls */
+  justify-content: center;
+  align-items: center;
+  min-width: 300px; /* Minimum width to prevent squishing */
+}
+
+#container3D {
+  width: 100%;
+  height: 500px; /* Fixed height for the 3D viewer */
+  border-radius: 12px;
+  background: #f9f9f9;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Added shadow for better appearance */
+  position: relative; /* Needed for potential loading messages */
+}
+
+#container3D canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  position: relative;
+}
+
+.model-controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    background-color: rgb(76, 151, 248);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.control-btn:hover {
+    background-color: rgb(66, 77, 235);
+}
+
+
+/* Right: Info Panel */
+.col-2 {
+  flex: 1; /* Takes less space */
+  min-height: 500px; /* Ensure it matches the 3D viewer height */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 300px; /* Minimum width */
+}
+
+.info-panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 100%; /* Make info panel fill its column */
+  display: flex;
+  flex-direction: column;
+}
+
+.info-panel h2 {
+    margin-bottom: 15px;
+    color: rgb(0, 56, 141);
+}
+
+/* Table styling */
+.module-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  margin-bottom: 20px; /* Space below table */
+}
+
+.module-table th {
+  background-color: rgb(76, 151, 248);
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+.module-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  vertical-align: top; /* Align content to top */
+}
+
+.module-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.module-table a {
+  color: rgb(66, 77, 235);
+  text-decoration: none;
+  font-weight: bold;
+}
+.module-table a:hover {
+  text-decoration: underline;
+}
+
+.description-box {
+    background-color: #eef7ff;
+    border-left: 5px solid rgb(76, 151, 248);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: auto; /* Pushes it to the bottom if content is short */
+}
+
+.description-box h3 {
+    color: rgb(0, 56, 141);
+    margin-bottom: 8px;
+}
+
+.description-box p {
+    color: #333;
+    line-height: 1.6;
+}
+
+.btn-primary {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: rgb(76, 151, 248);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.3s ease;
+  z-index: 2000; /* ensures it stays above everything */
+}
+
+.btn-primary:hover {
+  background-color: rgb(66, 77, 235);
+}

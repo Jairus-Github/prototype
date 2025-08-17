@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Properties of Matter</title>
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: url('image (6).png');
+    }
+
+    nav {
+      color: white;
+      padding: 15px;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .col-1 {
+      flex: 2;
+      padding: 20px;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    .col-2 {
+      flex: 1;
+      padding: 20px;
+      background: #ffffff;
+      border-left: 2px solid #ddd;
+      overflow-y: auto;
+    }
+
+    #viewer-container {
+      width: 100%;
+      height: 400px;
+      background: #111;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    #viewer {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .nav-btn {
+      background: rgba(0,136,255,0.9);
+      border: none;
+      color: white;
+      font-size: 1.5em;
+      padding: 10px 14px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.3s;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .nav-btn:hover {
+      background: rgba(0,107,179,0.9);
+    }
+    #prevBtn { left: 10px; }
+    #nextBtn { right: 10px; }
+
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 200px;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+    .card p {
+      text-align: center;
+      padding: 0 10px;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #0088ff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (unchanged) -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search..." />
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="navbar-center">
+      <div class="image-container1">
+        <img src="1.png" alt="Logo" />
+      </div>
+    </div>
+    <div class="navbar-right">
+      <nav>
+        <ul id="MenuItems">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="main-content">
+    <div class="col-1">
+      <div id="viewer-container">
+        <canvas id="viewer"></canvas>
+        <button id="prevBtn" class="nav-btn">⟨</button>
+        <button id="nextBtn" class="nav-btn">⟩</button>
+      </div>
+
+      <div class="cards-container">
+        <div class="card">
+          <h3>Solid</h3>
+          <p>Has definite shape and volume.</p>
+        </div>
+        <div class="card">
+          <h3>Liquid</h3>
+          <p>Has definite volume but no definite shape.</p>
+        </div>
+        <div class="card">
+          <h3>Gas</h3>
+          <p>No definite shape or volume.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-2">
+      <h2>Properties of Matter</h2>
+      <table>
+        <tr>
+          <th>State</th>
+          <th>Shape</th>
+          <th>Volume</th>
+        </tr>
+        <tr>
+          <td>Solid</td>
+          <td>Definite</td>
+          <td>Definite</td>
+        </tr>
+        <tr>
+          <td>Liquid</td>
+          <td>Indefinite</td>
+          <td>Definite</td>
+        </tr>
+        <tr>
+          <td>Gas</td>
+          <td>Indefinite</td>
+          <td>Indefinite</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="button-group">
+        <a href="quiz1.html"><button class="btn-primary">Next</button></a>
+    </div>
+  <!-- Three.js -->
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js";
+    import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/controls/OrbitControls.js";
+    import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/loaders/GLTFLoader.js";
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, (window.innerWidth*0.66)/400, 0.1, 1000);
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("viewer"), antialias: true });
+    renderer.setSize(window.innerWidth * 0.66, 400);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    const light = new THREE.DirectionalLight(0xffffff, 1);
+    light.position.set(3, 3, 5);
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0x404040));
+
+    // Models array
+    const models = [];
+    let currentIndex = 0;
+
+    const loader = new GLTFLoader();
+
+    // Load Solid Model
+    loader.load("models/solid.glb", (gltf) => {
+      models[0] = gltf.scene;
+      if (currentIndex === 0) scene.add(models[0]); // show first model
+    });
+
+    // Load Liquid Model
+    loader.load("models/liquid.glb", (gltf) => {
+      models[1] = gltf.scene;
+    });
+
+    // Load Gas Model
+    loader.load("models/gas.glb", (gltf) => {
+      models[2] = gltf.scene;
+    });
+
+    function switchModel(index) {
+      if (!models[currentIndex]) return; // avoid errors if not yet loaded
+      scene.remove(models[currentIndex]);
+      currentIndex = (index + models.length) % models.length;
+      if (models[currentIndex]) {
+        scene.add(models[currentIndex]);
+      }
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => switchModel(currentIndex + 1));
+    document.getElementById("prevBtn").addEventListener("click", () => switchModel(currentIndex - 1));
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (models[currentIndex]) {
+        models[currentIndex].rotation.y += 0.01;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = (window.innerWidth*0.66)/400;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth*0.66, 400);
+    });
+  </script>
+</body>
+</html>
